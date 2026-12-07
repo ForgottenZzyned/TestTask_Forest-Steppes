@@ -45,7 +45,7 @@ SpeedTreeImporter:
       name: Cypress_Forest_Desktop_LOD2
     second: {fileID: 2100000, guid: 13209affabf96cd4ca2d4ca465caac92, type: 2}
   serializedVersion: 7
-  mainColor: {r: 0.25768298, g: 0.5, b: 0.2570755, a: 1}
+  mainColor: {r: 1, g: 1, b: 1, a: 1}
   hueVariation: {r: 1, g: 0.5, b: 0, a: 0.1}
   alphaTestRef: 0.33
   enableHueVariation: 0
