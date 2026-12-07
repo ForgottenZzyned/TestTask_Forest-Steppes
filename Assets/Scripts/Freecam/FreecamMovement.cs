@@ -32,31 +32,34 @@ public class FreecamMovement : MonoBehaviour
         FreeMovement();
         PovMovement();
 
-        float scroll = Mouse.current != null ? Mouse.current.scroll.ReadValue().y / 120f : 0f;
+        Mouse mouse = Mouse.current;
+        float scroll = mouse != null ? mouse.scroll.ReadValue().y / 120f : 0f;
         if (scroll != 0f)
         {
             speed = Mathf.Clamp(speed + scroll * speedStep, minSpeed, maxSpeed);
         }
 
-        if (Keyboard.current != null && Keyboard.current.vKey.wasPressedThisFrame)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.vKey.wasPressedThisFrame)
         {
             isVectorAccurate = !isVectorAccurate;
         }
-        if (Keyboard.current != null && Keyboard.current.shiftKey.wasPressedThisFrame && !shifted)
+        if (keyboard != null && keyboard.shiftKey.wasPressedThisFrame && !shifted)
         {
             shifted = true;
-            speed *= 10f;
+            speed *= 10;
         }
-        if (Keyboard.current != null && Keyboard.current.shiftKey.wasReleasedThisFrame && shifted)
+        if (keyboard != null && keyboard.shiftKey.wasReleasedThisFrame && shifted)
         {
             shifted = false;
-            speed /= 10f;
+            speed /= 10;
         }
     }
 
     private void PovMovement()
     {
-        Vector2 mouseDelta = Mouse.current != null ? Mouse.current.delta.ReadValue() : Vector2.zero;
+        Mouse mouse = Mouse.current;
+        Vector2 mouseDelta = mouse != null ? mouse.delta.ReadValue() : Vector2.zero;
         float mouseX = mouseDelta.x * mouseSensitivity;
         float mouseY = mouseDelta.y * mouseSensitivity;
 
@@ -85,7 +88,9 @@ public class FreecamMovement : MonoBehaviour
             moveY = -1f;
 
         Vector3 forward = isVectorAccurate ? Vector3.forward : cameraT.forward;
+        forward.y = 0;
         forward.Normalize();
+        
         Vector3 right = isVectorAccurate ? Vector3.right : cameraT.right;
         right.y = 0f;
         right.Normalize();
@@ -93,6 +98,7 @@ public class FreecamMovement : MonoBehaviour
         Vector3 moveDirection = forward * moveZ + right * moveX + Vector3.up * moveY;
         moveDirection = Vector3.ClampMagnitude(moveDirection, 1f);
         Vector3 targetVelocity = moveDirection * speed;
+
         float smoothSpeed = moveDirection.sqrMagnitude > 0.01f ? acceleration : deceleration;
         currentVelocity = Vector3.MoveTowards(currentVelocity, targetVelocity, smoothSpeed * Time.deltaTime);
         transform.Translate(currentVelocity * Time.deltaTime, Space.World);
